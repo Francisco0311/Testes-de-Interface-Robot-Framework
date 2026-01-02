@@ -1,0 +1,31 @@
+name: Robot Framework CI
+
+on: [push]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install Dependencies
+        run: |
+          pip install robotframework robotframework-seleniumlibrary
+
+      - name: Run Robot Tests
+        run: |
+          # Rodando em modo headless (sem abrir janela) pois o GitHub não tem monitor
+          robot -d results -v BROWSER:headlesschrome tests/saucedemo_tests.robot
+
+      - name: Upload Test Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: robot-framework-report
+          path: results/

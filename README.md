@@ -20,7 +20,7 @@ Os testes foram implementados seguindo o formato BDD (Behavior Driven Developmen
 * Google Chrome instalado.
 
 ### Instalação
-1. Clone este repositório.
+1. Clone este repositório.testeCICD
 2. No terminal, instale as dependências:
    ```bash
    pip install robotframework robotframework-seleniumlibrary
